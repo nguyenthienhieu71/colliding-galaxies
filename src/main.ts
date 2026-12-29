@@ -1,7 +1,7 @@
 import './style.css';
 import { SCENES, chapters, drift, galaxy, lay, orbiting, stars, track, type SceneId, type Setup, type Track, type V3 } from './physics';
 import { Stage, type Eye } from './stage';
-import { current, num, setLang, t, type Key } from './words';
+import { current, heading, num, setLang, t, type Key } from './words';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -48,7 +48,7 @@ function start() {
   function choose(to: Id) { intro = false; document.body.classList.remove('intro'); [yawTo, pitchTo] = LOOK[to]; zoomTo = 1; free = false; playing = true; load(to); if (to !== 'own' && location.hash) history.replaceState(null, '', location.pathname + location.search); }
 
   function words() {
-    document.documentElement.lang = current(); document.title = t('title');
+    document.documentElement.lang = current(); document.title = t('title'); { const [a, b] = heading(), h = document.querySelectorAll('#title span'); h[0].textContent = a; h[1].textContent = b; }
     document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); }); document.querySelectorAll<HTMLElement>('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta as Key)));
     $('#lang').setAttribute('aria-label', t('lang'));
     $('#scenes').replaceChildren(...ORDER.map((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t(`n.${k}`); b.setAttribute('aria-pressed', String(k === id)); b.onclick = () => choose(k); return b; }));

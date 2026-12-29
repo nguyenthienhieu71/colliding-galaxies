@@ -1,48 +1,48 @@
-# Va Chạm Thiên Hà
+# Colliding Galaxies
 
-Cho hai thiên hà lao vào nhau với 260.000 ngôi sao ngay trong trình duyệt. Rồi tua ngược thời gian, hoặc đứng trên một hành tinh mà nhìn thiên hà kia mọc lên.
+Crash two galaxies into each other with 260,000 stars, right in your browser. Then run time backwards, or stand on a planet and watch the other galaxy rise.
 
-**[Mở trên trình duyệt](https://nguyenthienhieu71.github.io/va-cham-thien-ha/)** · Tiếng Việt và English
+**[Open in your browser](https://nguyenthienhieu71.github.io/va-cham-thien-ha/)** · English and Vietnamese
 
-![Đứng trên một hành tinh nhìn thiên hà Tiên Nữ mọc trên đường chân trời](docs/3.jpg)
+![Standing on a planet while the Andromeda galaxy rises over the horizon](docs/3.jpg)
 
-## Có gì
+## What is in it
 
-- **Bốn cuộc gặp**: Ngân Hà và Tiên Nữ, Râu Ăng-ten, Xoáy Nước, Bánh Xe.
-- **Tự dựng**: chỉnh khối lượng, tốc độ, góc nghiêng, chiều quay, rồi chép liên kết gửi cho bạn bè.
-- **Tua ngược**: các ngôi sao tìm đường về chỗ cũ, hai thiên hà lành lại.
-- **Sao nào của ai**: tô hai màu để thấy chúng trộn vào nhau ra sao.
+- **Four encounters**: the Milky Way and Andromeda, the Antennae, the Whirlpool, the Cartwheel.
+- **Build your own**: set mass, speed, tilt and direction of spin, then copy a link to send to friends.
+- **Run it backwards**: the stars find their way back and the two galaxies heal.
+- **Whose star is whose**: colour the two galaxies differently to see how they mix.
 
-| Xoáy Nước | Bánh Xe |
+| The Whirlpool | The Cartwheel |
 |---|---|
 | ![](docs/1.jpg) | ![](docs/2.jpg) |
 
-## Tính thế nào
+## How it is calculated
 
-Theo cách của Alar và Juri Toomre năm 1972: mỗi thiên hà là một khối vật chất tối nặng, còn các ngôi sao nhẹ tới mức chỉ bị kéo chứ không kéo ai. Nhờ vậy card đồ họa tính riêng được từng ngôi sao, mỗi bước là một triệu năm. Phép tính có tính thuận nghịch, nên tua ngược chỉ là đổi dấu thời gian. Máy yếu thì trang tự bớt số sao.
+It follows the method Alar and Juri Toomre used in 1972: each galaxy is one heavy lump of dark matter, and the stars are so light that they are pulled but never pull back. That lets the graphics card move every star on its own, one million years per step. The calculation is reversible, so running backwards only means flipping the sign of time. On slower machines the page uses fewer stars.
 
-| Tệp | Việc |
+| File | What it does |
 |---|---|
-| `src/physics.ts` | Lực, đường đi của hai tâm, cách xếp sao lúc đầu |
-| `src/physics.test.ts` | Sao giữ quỹ đạo 1,5 tỷ năm, tua ngược về đúng chỗ, và đuôi dài chỉ mọc ra khi đĩa quay xuôi, đúng như Toomre tìm thấy |
-| `src/shaders.ts`, `src/stage.ts` | Cùng phép tính đó trên card đồ họa (transform feedback), và phần vẽ |
+| `src/physics.ts` | Forces, the paths of the two centres, how the stars are laid out at the start |
+| `src/physics.test.ts` | Stars keep their orbits for 1.5 billion years, running backwards returns them to their places, and long tails grow only when the disc spins the same way as the encounter, just as the Toomres found |
+| `src/shaders.ts`, `src/stage.ts` | The same calculation on the graphics card (transform feedback), and the drawing |
 
-## Chỗ nào chưa thật
+## What is not real
 
-- Sao không hút lẫn nhau và không có khí, nên chỗ sao mới sinh sáng lên là phỏng đoán theo lực kéo, không phải mô phỏng khí.
-- Hai tâm chậm dần theo công thức ma sát động lực của Chandrasekhar, độ mạnh do tôi chọn cho hợp mắt. Mốc thời gian vì thế chỉ là gần đúng.
-- "Số sao đâm trúng nhau ≈ 0" không phải kết quả mô phỏng. Ngoài đời sao cách nhau xa tới mức hầu như không ngôi nào đâm trúng ngôi nào.
-- Cuộc gặp Ngân Hà và Tiên Nữ là một kịch bản, không phải dự báo. Xem [Sawala và cộng sự, 2025](https://doi.org/10.1038/s41550-025-02563-1).
+- The stars do not attract each other and there is no gas, so the bright patches of new stars are a guess based on tidal pull, not a gas simulation.
+- The two centres slow down by Chandrasekhar's dynamical friction formula, with a strength I chose by eye. The dates are therefore only approximate.
+- "Stars that hit each other ≈ 0" is not a result of the simulation. Real stars are so far apart that almost none ever collide.
+- The meeting of the Milky Way and Andromeda is one scenario, not a forecast. See [Sawala et al., 2025](https://doi.org/10.1038/s41550-025-02563-1).
 
-## Chạy trên máy
+## Run it locally
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:5173
+npm run dev      # opens at http://localhost:5173
 npm test
-npm run build    # ra thư mục dist, chỉ gồm tệp tĩnh
+npm run build    # writes static files to dist
 ```
 
-Cần Node 22.18 trở lên. Mỗi lần đẩy lên `main`, GitHub Actions chạy test, build rồi đưa lên GitHub Pages.
+You need Node 22.18 or newer. Every push to `main` runs the tests on GitHub Actions, builds, and deploys to GitHub Pages.
 
-Phông chữ Anybody và Be Vietnam Pro theo giấy phép SIL Open Font License. Mã nguồn theo giấy phép [MIT](LICENSE).
+Fonts: Anybody and Be Vietnam Pro, under the SIL Open Font License. Code: [MIT](LICENSE).
