@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Va Chạm Thiên Hà</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cho hai thiên hà lao vào nhau với hàng trăm nghìn ngôi sao ngay trong trình duyệt, tua ngược thời gian, hoặc đứng trên một hành tinh mà nhìn.">
+<meta name="theme-color" content="#030308">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Va Chạm Thiên Hà">
+<meta property="og:description" content="Hàng trăm nghìn ngôi sao, hai thiên hà, và nút tua ngược thời gian.">
+<meta property="og:image" content="https://nguyenthienhieu71.github.io/va-cham-thien-ha/og.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="intro">
+<canvas id="space" tabindex="0" data-ta="space"></canvas>
+<header>
+  <a class="mark" href="https://nguyenthienhieu71.github.io/">thiện hiếu</a>
+  <button id="lang" type="button"><span lang="vi">VI</span><span lang="en">EN</span></button>
+  <a class="tool" href="https://github.com/nguyenthienhieu71/va-cham-thien-ha">GitHub</a>
+</header>
+<main>
+  <section id="intro" aria-labelledby="title">
+    <h1 id="title" lang="vi"><span>Va Chạm</span> <span>Thiên Hà</span></h1>
+    <p data-t="lede"></p>
+    <p class="cta"><button class="btn" id="watch" type="button" data-t="watch"></button><button class="btn ghost" id="stand" type="button" data-t="stand"></button></p>
+  </section>
+
+  <section id="story" aria-live="polite"><h2 id="name"></h2><p id="about"></p></section>
+  <dl id="facts"><div><dt data-t="f.time"></dt><dd id="f-time"></dd></div><div><dt data-t="f.gap"></dt><dd id="f-gap"></dd></div><div><dt data-t="f.stars"></dt><dd id="f-stars"></dd></div><div><dt data-t="f.hits"></dt><dd>≈ 0</dd></div></dl>
+
+  <form id="build" hidden>
+    <h2 data-t="build"></h2>
+    <label><span data-t="b.mass"></span><output></output><input name="mass" type="range" min="10" max="150" step="1"></label>
+    <label><span data-t="b.across"></span><output></output><input name="across" type="range" min="0" max="50" step="1"></label>
+    <label><span data-t="b.toward"></span><output></output><input name="toward" type="range" min="30" max="130" step="1"></label>
+    <label><span data-t="b.lift"></span><output></output><input name="lift" type="range" min="0" max="90" step="1"></label>
+    <label><span data-t="b.tiltA"></span><output></output><input name="tiltA" type="range" min="0" max="90" step="1"></label>
+    <label><span data-t="b.tiltB"></span><output></output><input name="tiltB" type="range" min="0" max="90" step="1"></label>
+    <div class="spin"><button type="button" data-spin="a"></button><button type="button" data-spin="b"></button></div>
+    <div class="spin"><button type="button" id="dice" data-t="dice"></button><button type="button" id="share" data-t="share"></button></div>
+  </form>
+
+  <section id="deck">
+    <div class="line"><div id="marks"></div><input id="time" type="range" min="0" value="0" step="1" data-ta="time"></div>
+    <div class="row">
+      <div class="play"><button id="back" type="button" data-ta="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg></button><button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button><button id="rate" type="button">1×</button></div>
+      <div class="scenes" id="scenes" role="group" data-ta="scenes"></div>
+      <div class="views"><button id="inside" type="button" aria-pressed="false" data-t="stand"></button><button id="tint" type="button" aria-pressed="false" data-t="tint"></button></div>
+    </div>
+  </section>
+</main>
+<noscript><p class="fail">Trang này cần JavaScript và WebGL 2.</p></noscript>
+</body>
+</html>
