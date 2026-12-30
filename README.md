@@ -2,7 +2,7 @@
 
 Crash two galaxies into each other with 260,000 stars, right in your browser. Then run time backwards, or stand on a planet and watch the other galaxy rise.
 
-**[Open in your browser](https://nguyenthienhieu71.github.io/va-cham-thien-ha/)** · English and Vietnamese
+**[Open in your browser](https://nguyenthienhieu71.github.io/colliding-galaxies/)** · English and Vietnamese
 
 ![Standing on a planet while the Andromeda galaxy rises over the horizon](docs/3.jpg)
 
